@@ -196,6 +196,8 @@ docker compose --profile tools pull builder-image
 
 Review [rootless BuildKit host requirements](APP-CAPABILITIES.md#reviewed-dockerfile-images). A build failure needs diagnosis; setup does not silently change host namespace restrictions.
 
+Stopping everything: `docker compose stop` and Docker Desktop's Stop button leave app containers running, because the deployer creates them outside Compose. Use `.\scripts\stop.ps1`, which stops the Compose services and then every app container. Start again with `docker compose start`. Within about a minute the deployer starts every app that is online.
+
 Gaming: use the admin controls or `.\scripts\gaming.ps1 on`, `off`, or no argument for status. Configure game executable names/limits in Settings; `gaming.ps1 -Install` installs the Windows trigger (Administrator may be required). The trigger turns gaming on when a listed program starts; you turn it off. AI clients may turn it on, never off.
 
 For temporary owner-only local diagnostics, [compose.local.yaml](../compose.local.yaml) publishes localhost ports and disables MCP authentication. Stop cloudflared first and do not run unrelated localhost services while using the local admin cookie:
