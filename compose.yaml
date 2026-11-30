@@ -230,7 +230,7 @@ services:
   # by the deployer and hot-reloaded. Not read-only: it unpacks its embedded
   # Envoy binary at startup.
   pomerium:
-    image: pomerium/pomerium:v0.34.1
+    image: pomerium/pomerium:v0.34.2
     container_name: mcp-hosting-pomerium
     restart: unless-stopped
     cap_drop: [ALL]
@@ -246,8 +246,8 @@ services:
     volumes:
       - pomerium-config:/pomerium:ro
       - pomerium-data:/data
-    mem_limit: 512m
-    memswap_limit: 512m
+    mem_limit: 1g
+    memswap_limit: 1g
     cpus: 1
     pids_limit: 512
     depends_on:
