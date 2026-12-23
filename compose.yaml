@@ -230,7 +230,7 @@ services:
   # by the deployer and hot-reloaded. Not read-only: it unpacks its embedded
   # Envoy binary at startup.
   pomerium:
-    image: pomerium/pomerium:v0.34.2
+    image: pomerium/pomerium:v0.34.4
     container_name: mcp-hosting-pomerium
     restart: unless-stopped
     cap_drop: [ALL]
